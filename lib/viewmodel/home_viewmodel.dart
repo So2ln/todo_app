@@ -11,3 +11,7 @@ class HomeViewmodel extends Notifier<List<Todo>> {
     state = [todo, ...state];
   }
 }
+
+var HomeViewmodelProvider = NotifierProvider<HomeViewmodel, List<Todo>>(
+  HomeViewmodel.new,
+);

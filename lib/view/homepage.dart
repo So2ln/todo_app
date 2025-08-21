@@ -1,18 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:todo_app/viewmodel/home_viewmodel.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  ConsumerState<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
+    var state = ref.watch(HomeViewmodelProvider);
     return Scaffold(
       appBar: AppBar(title: Text('투두리스트')),
-      body: Text('여기에 할일들'),
+      body: state.isEmpty
+          ? Center(child: Text('할 일이 없습니다.'))
+          : ListView.builder(
+              itemCount: state.length,
+              itemBuilder: (BuildContext context, int index) {
+                return Text(state[index].title);
+              },
+            ),
     );
   }
 }
